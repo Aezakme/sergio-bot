@@ -2,6 +2,10 @@ version: '3.3'
 services:
   bot:
     build: .
+    restart: unless-stopped
+    volumes:
+      # config is read at runtime, so a token change needs only a restart
+      - ./config.json:/app/config.json:ro
     depends_on:
       - db
       - cache
@@ -10,34 +14,20 @@ services:
     restart: always
     environment:
       MYSQL_DATABASE: 'sergiobot'
-      # So you don't have to use root, but you can if you like
       MYSQL_USER: 'bot'
-      # You can use whatever password you like
       MYSQL_PASSWORD: 'password123'
-      # Password for root access
       MYSQL_ROOT_PASSWORD: 'passwordRoot'
-    ports:
-      # <Port exposed> : <MySQL Port running inside container>
-      - '3306:3306'
-    expose:
-      # Opens port 3306 on the container
-      - '3306'
-      # Where our data will be persisted
+    # no published port: bot reaches it as db:3306 inside the compose network
     volumes:
       - my-db:/var/lib/mysql
+      # creates the tables on first start of an empty volume
+      - ./sergio_bot_empty.sql:/docker-entrypoint-initdb.d/init.sql:ro
   cache:
     image: redis:6.2-alpine
     restart: always
-    ports:
-      - '6379:6379'
-    # expose:
-    # # Opens port 3306 on the container
-    #   - '3306'
-    # command: redis-server --save 20 1 --loglevel warning --requirepass eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81
     command: redis-server --loglevel warning
-    volumes: 
+    volumes:
       - cache:/data
-# Names our volume
 volumes:
   my-db:
   cache:
