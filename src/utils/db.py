@@ -44,7 +44,8 @@ def add_to_db(value):
 
 
 if 'database' in CONFIG:
-    engine = create_engine(CONFIG['database'], convert_unicode=True, echo=False)
+    # MySQL рвёт соединения, простоявшие дольше wait_timeout (8 ч) — обновляем их раньше
+    engine = create_engine(CONFIG['database'], convert_unicode=True, echo=False, pool_recycle=3600)
     Base.metadata.create_all(engine)
 
     session_factory = sessionmaker(bind=engine)
