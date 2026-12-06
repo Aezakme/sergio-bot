@@ -13,6 +13,7 @@ import src.config as config
 from src.config import CMDS
 from src.commands.topmat import send_topmat
 from src.commands.wordle import send_wordle_stat
+from src.commands.durka import send_durka_weekly
 from src.models.igor_weekly import IgorWeekly
 from src.models.pidor_weekly import PidorWeekly
 from src.models.reply_top import ReplyTop, ReplyLove
@@ -231,6 +232,9 @@ def send_weekly_for_chat(bot: telegram.Bot, chat_id: int, disabled_commands: typ
         sleep(1)
     if 'weeklystat:pidorweekly' not in disabled_commands:
         send_pidorweekly(bot, chat_id, prev_monday)
+        sleep(1)
+    if 'weeklystat:durka' not in disabled_commands:
+        send_durka_weekly(bot, chat_id, prev_monday)
         sleep(1)
     # if 'weeklystat:igorweekly' in enabled_commands:
     #     send_igorweekly(bot, chat_id, prev_monday)

@@ -3,6 +3,7 @@ from telegram.ext import run_async
 
 from src.modules.last_word import callback_last_word
 from src.commands.on_off import callback_off
+from src.commands.durka import callback_durka
 from src.modules.bayanometer import Bayanometer
 from src.dayof.day_manager import DayOfManager
 from src.modules.antimat.matshowtime import MatshowtimeHandlers
@@ -42,4 +43,7 @@ def callback_handler(bot: telegram.Bot, update: telegram.Update) -> None:
         return
     if data['name'] == 'i_stat':
         istat_callback_handler(bot, update, query, data)
+        return
+    if data['name'] == 'durka':
+        callback_durka(bot, update, query, data)
         return

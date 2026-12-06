@@ -24,6 +24,7 @@ from src.commands.time import time_handler
 from src.commands.weather import weather
 from src.dayof.day_8.day_8 import command_8
 from src.commands.hakeem import hakeem
+from src.commands.durka import durka
 from src.commands.i_stat.command_handlers import send_personal_stat_handler as cmd_i, \
     send_all_stat_handler as cmd_iall
 
@@ -132,6 +133,8 @@ def add_chat_handlers(dp):
     dp.add_handler(CommandHandler('wordle', send_wordle_stat_handler, filters=cmd_filter))
     dp.add_handler(CommandHandler('worlde', send_wordle_stat_handler, filters=cmd_filter))
     dp.add_handler(CommandHandler('вордли', send_wordle_stat_handler, filters=cmd_filter))
+
+    dp.add_handler(CommandHandler('durka', durka, filters=cmd_filter))
 
     # должно идти в конце
     dp.add_handler(MessageHandler(Filters.group & Filters.all, message))
